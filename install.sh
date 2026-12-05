@@ -282,6 +282,7 @@ check_decky_plugin_health() {
 
 need_cmd curl
 need_cmd unzip
+need_cmd python3
 
 if ! id "$DECK_USER" >/dev/null 2>&1; then
   cat >&2 <<EOF
@@ -314,6 +315,9 @@ if [[ ! -d "${tmp}/steamos-lact-toolkit/decky" ]]; then
   exit 1
 fi
 
+version="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' "${tmp}/steamos-lact-toolkit/decky/package.json")"
+echo "Installing SteamOS LACT Toolkit version ${version}."
+
 decky_restart_since="$(date '+%Y-%m-%d %H:%M:%S')"
 as_root systemctl stop plugin_loader.service 2>/dev/null || true
 as_root rm -rf "$PLUGIN_DIR"
@@ -329,5 +333,5 @@ as_root systemctl start plugin_loader.service
 
 check_decky_plugin_health "$decky_restart_since" || true
 
-echo "SteamOS LACT Toolkit installed."
+echo "SteamOS LACT Toolkit version ${version} installed."
 echo "If you installed from Desktop Mode, return to Gaming Mode to use the Decky plugin UI."

@@ -1,6 +1,7 @@
 {
   "name": "steamos-lact-toolkit-decky",
-  "version": "0.1.27",
+  "version": "0.1.28",
+  "repository": "https://github.com/Twsts/steamos-lact-toolkit",
   "description": "Decky plugin for monitoring and tuning AMD GPU LACT settings on SteamOS",
   "type": "module",
   "scripts": {
